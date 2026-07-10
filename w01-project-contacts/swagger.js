@@ -7,6 +7,7 @@ const doc = {
   },
   host: 'cse341-node-3oy6.onrender.com',
   schemes: ['https'],
+  basePath: '/contacts',  
 };
 
 const outputFile = './swagger.json';
