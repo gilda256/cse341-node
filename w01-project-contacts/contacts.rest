@@ -1,5 +1,42 @@
+
+GET http://localhost:8080/contacts
+
+###
+
 GET http://localhost:8080/contacts/6a48dbcc6de6cc1d2648458d
 
 ###
 
-GET https://cse341-node-3oy6.onrender.com/contacts
+
+POST http://localhost:8080/contacts
+Content-Type: application/json
+
+{
+  "firstName": "RestTest",
+  "lastName": "User",
+  "email": "resttest@example.com",
+  "favoriteColor": "purple",
+  "birthday": "1990-01-01"
+}
+
+###
+
+
+PUT http://localhost:8080/contacts/6a48dbcc6de6cc1d2648458d
+Content-Type: application/json
+
+{
+  "firstName": "UpdatedRest",
+  "lastName": "User",
+  "email": "updatedrest@example.com",
+  "favoriteColor": "orange",
+  "birthday": "1990-01-01"
+}
+
+###
+
+
+DELETE http://localhost:8080/contacts/6a48dbcc6de6cc1d2648458d
+
+
+

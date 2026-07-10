@@ -4,7 +4,12 @@ const port = process.env.PORT || 8080;
 
 const db = require('./data/database');
 
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger.json');
+
 app.use(express.json());
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 db.initDb((err) => {
   if (err) {
@@ -16,10 +21,8 @@ db.initDb((err) => {
   }
 });
 
-// routes
 const contactsRoutes = require('./routes/contacts');
 app.use('/contacts', contactsRoutes);
-
 
 app.get('/', (req, res) => {
   res.send('Hello World from Contacts API');
