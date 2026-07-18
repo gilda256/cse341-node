@@ -1,0 +1,143 @@
+### Create first course
+
+POST http://localhost:8080/courses
+Content-Type: application/json
+
+{
+  "code": "CSE346",
+  "title": "Web Backend",
+  "credits": 3,
+  "department": "Computer Science",
+  "level": "undergraduate",
+  "semester": "summer",
+  "year": 2026
+}
+
+### Create second course
+
+POST http://localhost:8080/courses
+Content-Type: application/json
+
+{
+  "code": "CSE252",
+  "title": "Algorithms and Data Structures",
+  "credits": 3,
+  "department": "Computer Science",
+  "level": "undergraduate",
+  "semester": "fall",
+  "year": 2026
+}
+
+### Get all courses
+
+GET http://localhost:8080/courses
+
+### Create first student
+
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "firstName": "Sara",
+  "lastName": "Baghramian",
+  "email": "sara@example.com",
+  "studentId": "S12345",
+  "major": "Computer Science",
+  "enrollmentYear": 2024,
+  "status": "active"
+}
+
+### Create second student
+
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "firstName": "Lia",
+  "lastName": "Khachatorian",
+  "email": "lia@example.com",
+  "studentId": "S12346",
+  "major": "Computer Science",
+  "enrollmentYear": 2025,
+  "status": "active"
+}
+
+### Get all students
+
+GET http://localhost:8080/students
+
+### Update a course (valid)
+
+PUT http://localhost:8080/courses/6a5b40fcf576d7cc0b3bf2e8
+Content-Type: application/json
+
+{
+  "code": "CSE341",
+  "title": "Advanced Web Backend Development",
+  "credits": 4,
+  "department": "Computer Science",
+  "level": "undergraduate",
+  "semester": "summer",
+  "year": 2026
+}
+
+### Update a course (invalid - credits too low)
+
+PUT http://localhost:8080/courses/6a5b40fcf576d7cc0b3bf2e8
+Content-Type: application/json
+
+{
+  "code": "CSE341",
+  "title": "Bad Course",
+  "credits": 0,
+  "department": "Computer Science",
+  "level": "undergraduate",
+  "semester": "summer",
+  "year": 2026
+}
+
+### Delete a course (existing id)
+
+DELETE http://localhost:8080/courses/6a5b40fcf576d7cc0b3bf2e8
+
+### Delete a course (non-existing id)
+
+DELETE http://localhost:8080/courses/000000000000000000000000
+
+### Update a student (valid)
+
+PUT http://localhost:8080/students/6a5b4104f576d7cc0b3bf2e9
+Content-Type: application/json
+
+{
+  "firstName": "Sara",
+  "lastName": "Baghramian",
+  "email": "sara@example.com",
+  "studentId": "S12345",
+  "major": "Computer Science",
+  "enrollmentYear": 2024,
+  "status": "graduated"
+}
+
+### Update a student (invalid - status bad)
+
+PUT http://localhost:8080/students/6a5b4104f576d7cc0b3bf2e9
+Content-Type: application/json
+
+{
+  "firstName": "Sara",
+  "lastName": "Baghramian",
+  "email": "sara@example.com",
+  "studentId": "S12345",
+  "major": "Computer Science",
+  "enrollmentYear": 2024,
+  "status": "UNKNOWN"
+}
+
+### Delete a student (existing id)
+
+DELETE http://localhost:8080/students/6a5b4104f576d7cc0b3bf2e9
+
+### Delete a student (non-existing id)
+
+DELETE http://localhost:8080/students/000000000000000000000000
