@@ -21,6 +21,7 @@
         }
       }
     },
+
     "/courses/": {
       "get": {
         "description": "",
@@ -34,7 +35,36 @@
         }
       },
       "post": {
-        "description": "",
+        "description": "Create a new course",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Course object",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "title": { "type": "string" },
+                "credits": { "type": "integer" },
+                "department": { "type": "string" },
+                "level": { "type": "string" },
+                "semester": { "type": "string" },
+                "year": { "type": "integer" }
+              },
+              "required": [
+                "code",
+                "title",
+                "credits",
+                "department",
+                "level",
+                "semester",
+                "year"
+              ]
+            }
+          }
+        ],
         "responses": {
           "201": {
             "description": "Created"
@@ -45,6 +75,7 @@
         }
       }
     },
+
     "/courses/{id}": {
       "get": {
         "description": "",
@@ -113,6 +144,7 @@
         }
       }
     },
+
     "/students/": {
       "get": {
         "description": "",
@@ -126,7 +158,36 @@
         }
       },
       "post": {
-        "description": "",
+        "description": "Create a new student",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Student object",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "firstName": { "type": "string" },
+                "lastName": { "type": "string" },
+                "email": { "type": "string" },
+                "studentId": { "type": "string" },
+                "major": { "type": "string" },
+                "enrollmentYear": { "type": "integer" },
+                "status": { "type": "string" }
+              },
+              "required": [
+                "firstName",
+                "lastName",
+                "email",
+                "studentId",
+                "major",
+                "enrollmentYear",
+                "status"
+              ]
+            }
+          }
+        ],
         "responses": {
           "201": {
             "description": "Created"
@@ -137,6 +198,7 @@
         }
       }
     },
+
     "/students/{id}": {
       "get": {
         "description": "",
