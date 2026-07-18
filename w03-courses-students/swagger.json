@@ -21,7 +21,6 @@
         }
       }
     },
-
     "/courses/": {
       "get": {
         "description": "",
@@ -45,13 +44,27 @@
             "schema": {
               "type": "object",
               "properties": {
-                "code": { "type": "string" },
-                "title": { "type": "string" },
-                "credits": { "type": "integer" },
-                "department": { "type": "string" },
-                "level": { "type": "string" },
-                "semester": { "type": "string" },
-                "year": { "type": "integer" }
+                "code": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "integer"
+                },
+                "department": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "semester": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "integer"
+                }
               },
               "required": [
                 "code",
@@ -75,7 +88,6 @@
         }
       }
     },
-
     "/courses/{id}": {
       "get": {
         "description": "",
@@ -100,13 +112,45 @@
         }
       },
       "put": {
-        "description": "",
+        "description": "Update an existing course",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Updated course object",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "credits": {
+                  "type": "integer"
+                },
+                "department": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "semester": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         ],
         "responses": {
@@ -144,7 +188,6 @@
         }
       }
     },
-
     "/students/": {
       "get": {
         "description": "",
@@ -168,13 +211,27 @@
             "schema": {
               "type": "object",
               "properties": {
-                "firstName": { "type": "string" },
-                "lastName": { "type": "string" },
-                "email": { "type": "string" },
-                "studentId": { "type": "string" },
-                "major": { "type": "string" },
-                "enrollmentYear": { "type": "integer" },
-                "status": { "type": "string" }
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "studentId": {
+                  "type": "string"
+                },
+                "major": {
+                  "type": "string"
+                },
+                "enrollmentYear": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                }
               },
               "required": [
                 "firstName",
@@ -198,7 +255,6 @@
         }
       }
     },
-
     "/students/{id}": {
       "get": {
         "description": "",
@@ -223,13 +279,45 @@
         }
       },
       "put": {
-        "description": "",
+        "description": "Update an existing student",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
             "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Updated student object",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "firstName": {
+                  "type": "string"
+                },
+                "lastName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "studentId": {
+                  "type": "string"
+                },
+                "major": {
+                  "type": "string"
+                },
+                "enrollmentYear": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                }
+              }
+            }
           }
         ],
         "responses": {
