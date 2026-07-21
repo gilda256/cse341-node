@@ -1,10 +1,9 @@
-### Create first course
 
 POST http://localhost:8080/courses
 Content-Type: application/json
 
 {
-  "code": "CSE346",
+  "code": "CSE341",
   "title": "Web Backend",
   "credits": 3,
   "department": "Computer Science",
