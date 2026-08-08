@@ -1,3 +1,4 @@
+const requireAuth = require('../middlewares/requireAuth');
 const express = require('express');
 const router = express.Router();
 const Booking = require('../models/Booking');
@@ -99,7 +100,7 @@ router.get('/:id', async (req, res, next) => {
  *       400:
  *         description: Validation error
  */
-router.post('/', async (req, res, next) => {
+router.post('/', requireAuth, async (req, res, next) => {
   try {
     const booking = new Booking(req.body);
     await booking.save();
@@ -149,7 +150,7 @@ router.post('/', async (req, res, next) => {
  *       404:
  *         description: Booking not found
  */
-router.put('/:id', async (req, res, next) => {
+router.put('/:id', requireAuth, async (req, res, next) => {
   try {
     const booking = await Booking.findByIdAndUpdate(
       req.params.id,
