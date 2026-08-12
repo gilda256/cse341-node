@@ -2,6 +2,17 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
 
+function isValidUserData(body) {
+  const { name, email } = body;
+
+  return (
+    typeof name === 'string' &&
+    name.trim() !== '' &&
+    typeof email === 'string' &&
+    email.trim() !== ''
+  );
+}
+
 /**
  * @swagger
  * /users:
@@ -11,11 +22,13 @@ const User = require('../models/User');
  *     responses:
  *       200:
  *         description: List of users
+ *       500:
+ *         description: Server error
  */
 router.get('/', async (req, res, next) => {
   try {
     const users = await User.find();
-    res.json(users);
+    res.status(200).json(users);
   } catch (err) {
     next(err);
   }
@@ -38,16 +51,20 @@ router.get('/', async (req, res, next) => {
  *         description: User object
  *       404:
  *         description: User not found
+ *       500:
+ *         description: Server error
  */
 router.get('/:id', async (req, res, next) => {
   try {
     const user = await User.findById(req.params.id);
+
     if (!user) {
       const error = new Error('User not found');
       error.customStatus = 404;
       return next(error);
     }
-    res.json(user);
+
+    res.status(200).json(user);
   } catch (err) {
     next(err);
   }
@@ -71,18 +88,33 @@ router.get('/:id', async (req, res, next) => {
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Gilda Smith
  *               email:
  *                 type: string
+ *                 example: gilda@example.com
  *     responses:
  *       201:
  *         description: Created user
  *       400:
  *         description: Validation error
+ *       500:
+ *         description: Server error
  */
 router.post('/', async (req, res, next) => {
   try {
-    const user = new User(req.body);
+    if (!isValidUserData(req.body)) {
+      return res.status(400).json({
+        error: 'name and email are required',
+      });
+    }
+
+    const user = new User({
+      name: req.body.name.trim(),
+      email: req.body.email.trim(),
+    });
+
     await user.save();
+
     res.status(201).json(user);
   } catch (err) {
     next(err);
@@ -107,11 +139,16 @@ router.post('/', async (req, res, next) => {
  *         application/json:
  *           schema:
  *             type: object
+ *             required:
+ *               - name
+ *               - email
  *             properties:
  *               name:
  *                 type: string
+ *                 example: Updated User
  *               email:
  *                 type: string
+ *                 example: updated@example.com
  *     responses:
  *       200:
  *         description: Updated user
@@ -119,19 +156,36 @@ router.post('/', async (req, res, next) => {
  *         description: Validation error
  *       404:
  *         description: User not found
+ *       500:
+ *         description: Server error
  */
 router.put('/:id', async (req, res, next) => {
   try {
-    const user = await User.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+    if (!isValidUserData(req.body)) {
+      return res.status(400).json({
+        error: 'name and email are required',
+      });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      {
+        name: req.body.name.trim(),
+        email: req.body.email.trim(),
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+
     if (!user) {
       const error = new Error('User not found');
       error.customStatus = 404;
       return next(error);
     }
-    res.json(user);
+
+    res.status(200).json(user);
   } catch (err) {
     next(err);
   }
@@ -154,16 +208,22 @@ router.put('/:id', async (req, res, next) => {
  *         description: User deleted
  *       404:
  *         description: User not found
+ *       500:
+ *         description: Server error
  */
 router.delete('/:id', async (req, res, next) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
+
     if (!user) {
       const error = new Error('User not found');
       error.customStatus = 404;
       return next(error);
     }
-    res.json({ message: 'User deleted' });
+
+    res.status(200).json({
+      message: 'User deleted',
+    });
   } catch (err) {
     next(err);
   }
